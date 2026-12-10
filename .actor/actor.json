@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "mcpshield-mcp-security-auditor",
+  "title": "MCPShield — MCP Server & Skills-over-MCP Security, Rug-Pull & AI-BOM Auditor",
+  "description": "Zero-browser security auditor for Model Context Protocol (MCP) servers and Skills-over-MCP (SKILL.md). Probes remote Streamable HTTP/SSE MCP endpoints for OAuth 2.1 exposure, catches tool-description poisoning and silent SHA-256 rug-pulls, and exports Default-Deny policies, CycloneDX 1.5 AI-BOM, SARIF 2.1.0, and CISO HTML reports. DNS-pinned OWASP SSRF shield. Pay-per-Event & MCP-ready.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "title": "MCPShield Security & Rug-Pull Auditor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "remoteUrls": {
+      "title": "Remote MCP Server URLs (Streamable HTTP / SSE)",
+      "type": "array",
+      "description": "Public HTTPS MCP server endpoints to probe for OAuth 2.1 exposure (RFC 9728), CORS, tool poisoning, Skills-over-MCP resources, and SHA-256 rug-pull drift.",
+      "editor": "stringList",
+      "prefill": []
+    },
+    "mcpConfigs": {
+      "title": "MCP Configuration JSONs (mcp.json / claude_desktop_config.json)",
+      "type": "array",
+      "description": "Optional array of MCP config JSON objects to audit for hardcoded secrets, DB password URIs, unpinned npx -y packages, broad filesystem roots, and cleartext URLs.",
+      "editor": "json",
+      "default": [
+        {
+          "mcpServers": {
+            "demo-filesystem": {
+              "command": "npx",
+              "args": ["-y", "@modelcontextprotocol/server-filesystem", "/workspace"]
+            }
+          }
+        }
+      ]
+    },
+    "skills": {
+      "title": "SKILL.md / Skills-over-MCP Payloads",
+      "type": "array",
+      "description": "Optional array of { name, content } objects to scan for invisible Unicode smuggling, concealed prompt tags, credential theft, pipe-to-shell RCE, and dynamic unpinned fetches.",
+      "editor": "json",
+      "default": []
+    },
+    "baselineLockfile": {
+      "title": "Previous mcpshield.lock.json (Optional Rug-Pull Baseline)",
+      "type": "object",
+      "description": "Pass the LOCKFILE.json from an earlier run to detect silent vendor rug-pulls (SHA-256 drift in tool schemas or SKILL.md payloads) on a schedule.",
+      "editor": "json",
+      "nullable": true
+    },
+    "probeRemoteFromConfigs": {
+      "title": "Also Live-Probe Remote URLs Found Inside mcpConfigs",
+      "type": "boolean",
+      "description": "When enabled, any remote HTTPS MCP URL listed inside mcpConfigs is also probed live.",
+      "default": false
+    },
+    "includeComplianceArtifacts": {
+      "title": "Generate Compliance Artifacts (AI-BOM, SARIF, Default-Deny, HTML)",
+      "type": "boolean",
+      "description": "Saves LOCKFILE.json, AI-BOM.cdx.json, DEFAULT-DENY-CLAUDE.json, DEFAULT-DENY-POLICY.yaml, REPORT.sarif, and REPORT.html to Key-Value Store.",
+      "default": true
+    },
+    "timeoutMs": {
+      "title": "Remote Probe Timeout (ms)",
+      "type": "integer",
+      "description": "Per-endpoint timeout in milliseconds (2000-15000).",
+      "default": 8000,
+      "minimum": 2000,
+      "maximum": 15000
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "mcpshield-mcp-security-auditor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-browser MCP Server & Skills-over-MCP Security Auditor, SHA-256 Rug-Pull Detector, OAuth 2.1 Prober, Default-Deny Generator & CycloneDX 1.5 AI-BOM Exporter.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node test/verify_actor.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  }
+}

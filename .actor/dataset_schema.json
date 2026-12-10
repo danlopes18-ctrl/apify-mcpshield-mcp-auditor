@@ -1,0 +1,25 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "MCP Security Findings",
+      "transformation": {
+        "fields": ["severity", "ruleId", "category", "title", "target", "location", "owasp", "remediation"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "severity": { "label": "Severity", "format": "text" },
+          "ruleId": { "label": "Rule ID", "format": "text" },
+          "category": { "label": "Category", "format": "text" },
+          "title": { "label": "Finding", "format": "text" },
+          "target": { "label": "Target", "format": "text" },
+          "location": { "label": "Location", "format": "text" },
+          "owasp": { "label": "OWASP MCP", "format": "text" },
+          "remediation": { "label": "Remediation", "format": "text" }
+        }
+      }
+    }
+  }
+}

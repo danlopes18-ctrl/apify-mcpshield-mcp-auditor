@@ -1,0 +1,36 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "MCPShield Security Audit Output",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "title": "Executive Summary JSON",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    },
+    "findings": {
+      "type": "string",
+      "title": "Findings Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "lockfile": {
+      "type": "string",
+      "title": "SHA-256 Rug-Pull Lockfile",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/LOCKFILE.json"
+    },
+    "aiBom": {
+      "type": "string",
+      "title": "CycloneDX 1.5 AI-BOM",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/AI-BOM.cdx.json"
+    },
+    "sarif": {
+      "type": "string",
+      "title": "SARIF 2.1.0 Security Report",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/REPORT.sarif"
+    },
+    "htmlReport": {
+      "type": "string",
+      "title": "CISO Executive HTML Report",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/REPORT.html"
+    }
+  }
+}
